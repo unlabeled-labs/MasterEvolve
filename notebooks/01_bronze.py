@@ -35,13 +35,13 @@ DEFAULT_RETAILERS: list[str] = [
 # Cesta base de 8 productos cotidianos (cumple el máximo de 10 ítems de la API)
 DEFAULT_BASKET_ITEMS: list[dict[str, Any]] = [
     {"query": "arroz redondo 1 kg", "quantity": 1},
-    {"query": "leche entera 1 litro", "quantity": 1},
     {"query": "aceite de oliva virgen extra 1 litro", "quantity": 1},
-    {"query": "pasta macarrones 500 g", "quantity": 1},
-    {"query": "garbanzos cocidos bote", "quantity": 1},
-    {"query": "tomate triturado conserva", "quantity": 1},
-    {"query": "cafe molido paquete", "quantity": 1},
-    {"query": "lavavajillas liquido", "quantity": 1},
+    {"query": "leche entera brik 1 l", "quantity": 1},
+    {"query": "tomate triturado 400 g", "quantity": 1},
+    {"query": "macarrones", "quantity": 1},
+    {"query": "garbanzos cocidos", "quantity": 1},
+    {"query": "cafe molido", "quantity": 1},
+    {"query": "lavavajillas", "quantity": 1},
 ]
 
 # Guarda el instante (monótono) de la última petición para espaciar llamadas consecutivas

@@ -1,0 +1,752 @@
+{
+  "bronze_metadata": {
+    "layer": "bronze",
+    "source": "superfudis_api_v0_2_0",
+    "use_case": "ahorrando_basket_and_catalog_audit",
+    "ingested_at_utc": "2026-12-07T18:37:03.607260+00:00",
+    "endpoint": "/api/v1/compare-basket",
+    "request_payload": {
+      "items": [
+        {
+          "query": "arroz redondo 1 kg",
+          "quantity": 1
+        },
+        {
+          "query": "aceite de oliva virgen extra 1 litro",
+          "quantity": 1
+        },
+        {
+          "query": "leche entera brik 1 l",
+          "quantity": 1
+        },
+        {
+          "query": "tomate triturado 400 g",
+          "quantity": 1
+        },
+        {
+          "query": "macarrones",
+          "quantity": 1
+        },
+        {
+          "query": "garbanzos cocidos",
+          "quantity": 1
+        },
+        {
+          "query": "cafe molido",
+          "quantity": 1
+        },
+        {
+          "query": "lavavajillas",
+          "quantity": 1
+        }
+      ],
+      "retailers": [
+        "Mercadona",
+        "Carrefour",
+        "Dia",
+        "Consum",
+        "Eroski",
+        "El Corte Inglés",
+        "ahorramas",
+        "BM",
+        "Alcampo"
+      ],
+      "include_delivery": false
+    },
+    "http_status": 200
+  },
+  "raw_response": {
+    "status": "ok",
+    "items": [
+      {
+        "query": "arroz redondo 1 kg",
+        "quantity": 1.0,
+        "product": {
+          "name": "Arroz redondo Sos 1 kg.",
+          "brand": "SOS",
+          "ean": "8410830001016",
+          "format": "1 kg",
+          "n_units": 1.0,
+          "volume_total": 1000.0,
+          "unit_size_value": 1000.0,
+          "unit_size_unit": "g"
+        },
+        "offers": [
+          {
+            "retailer": "Mercadona",
+            "name": "Arroz redondo Hacendado",
+            "brand": "Hacendado",
+            "ean": "8480000050441",
+            "format": "paquete",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "g",
+            "price_eur": 1.15,
+            "eur_per_unit": 1.15,
+            "comparison_unit": "kg",
+            "match_type": "substitute",
+            "source_url": "https://tienda.mercadona.es/product/5044"
+          },
+          {
+            "retailer": "Consum",
+            "name": "Arroz Redondo",
+            "brand": "La Fallera",
+            "ean": "8410084041110",
+            "format": "paquete",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "g",
+            "price_eur": 1.69,
+            "eur_per_unit": 1.69,
+            "comparison_unit": "kg",
+            "match_type": "substitute",
+            "source_url": "https://tienda.consum.es/es/p/arroz-redondo/302489"
+          },
+          {
+            "retailer": "El Corte Inglés",
+            "name": "arroz redondo",
+            "brand": "La Fallera",
+            "ean": "8410084041110",
+            "format": "paquete",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "g",
+            "price_eur": 1.69,
+            "eur_per_unit": 1.69,
+            "comparison_unit": "kg",
+            "match_type": "substitute",
+            "source_url": "https://www.elcorteingles.es/supermercado/B001018005700499-la-fallera-arroz-redondo-paquete-1-kg/"
+          },
+          {
+            "retailer": "Alcampo",
+            "name": "Arroz redondo Sos 1 kg.",
+            "brand": "SOS",
+            "ean": "8410830001016",
+            "format": "1000g",
+            "n_units": 1.0,
+            "volume_total": 1000,
+            "unit_size_value": 1000,
+            "unit_size_unit": "g",
+            "price_eur": 1.88,
+            "eur_per_unit": 1.88,
+            "comparison_unit": "kg",
+            "match_type": "exact_ean",
+            "source_url": "https://www.compraonline.alcampo.es/products/sos-arroz-redondo-1-kg/20842"
+          },
+          {
+            "retailer": "BM",
+            "name": "Arroz redondo Sos 1 kg.",
+            "brand": "SOS",
+            "ean": "8410830001016",
+            "format": "1 kg",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "g",
+            "price_eur": 1.88,
+            "eur_per_unit": 1.88,
+            "comparison_unit": "kg",
+            "match_type": "exact_ean",
+            "source_url": "https://www.online.bmsupermercados.es/es/p/arroz-redondo-1-kg/1330"
+          },
+          {
+            "retailer": "Carrefour",
+            "name": "Arroz redondo Sos 1 kg.",
+            "brand": "SOS",
+            "ean": "8410830001016",
+            "format": "paquete",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "g",
+            "price_eur": 1.88,
+            "eur_per_unit": 1.88,
+            "comparison_unit": "kg",
+            "match_type": "exact_ean",
+            "source_url": "https://www.carrefour.es/supermercado/arroz-redondo-sos-1-kg/R-521012514/p"
+          },
+          {
+            "retailer": "Dia",
+            "name": "Arroz redondo Sos 1 kg.",
+            "brand": "SOS",
+            "ean": "8410830001016",
+            "format": "paquete",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "g",
+            "price_eur": 1.88,
+            "eur_per_unit": 1.88,
+            "comparison_unit": "kg",
+            "match_type": "exact_master",
+            "source_url": "https://www.dia.es/arroz-pastas-y-legumbres/arroz/p/21415"
+          },
+          {
+            "retailer": "Eroski",
+            "name": "Arroz redondo Sos 1 kg.",
+            "brand": "SOS",
+            "ean": "8410830001016",
+            "format": "paquete",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "g",
+            "price_eur": 1.88,
+            "eur_per_unit": 1.88,
+            "comparison_unit": "kg",
+            "match_type": "exact_master",
+            "source_url": "https://supermercado.eroski.es/es/productdetail/300483-arroz-redondo-sos-paquete-1-kg/"
+          }
+        ],
+        "unavailable_retailers": [
+          "ahorramas"
+        ]
+      },
+      {
+        "query": "aceite de oliva virgen extra 1 litro",
+        "quantity": 1.0,
+        "product": {
+          "name": "aceite de oliva virgen extra",
+          "brand": "Carbonell,Deoleo",
+          "ean": "8410010260042",
+          "format": "botella",
+          "n_units": 1.0,
+          "volume_total": 1000.0,
+          "unit_size_value": 1000.0,
+          "unit_size_unit": "ml"
+        },
+        "offers": [
+          {
+            "retailer": "Mercadona",
+            "name": "Aceite de oliva virgen extra Hacendado",
+            "brand": "Hacendado",
+            "ean": "8402001001185",
+            "format": "botella",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 4.0,
+            "eur_per_unit": 4.0,
+            "comparison_unit": "l",
+            "match_type": "substitute",
+            "source_url": "https://tienda.mercadona.es/product/4740"
+          },
+          {
+            "retailer": "ahorramas",
+            "name": "aceite de oliva virgen extra",
+            "brand": "Carbonell,Deoleo",
+            "ean": "8410010260042",
+            "format": "1l",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 4.89,
+            "eur_per_unit": 4.89,
+            "comparison_unit": "l",
+            "match_type": "exact_master",
+            "source_url": "https://www.ahorramas.com/aceite-de-oliva-virgen-extra-carbonell-1l-68940.html"
+          },
+          {
+            "retailer": "Alcampo",
+            "name": "aceite de oliva virgen extra",
+            "brand": "Carbonell,Deoleo",
+            "ean": "8410010260042",
+            "format": "1000ml",
+            "n_units": 1.0,
+            "volume_total": 1000,
+            "unit_size_value": 1000,
+            "unit_size_unit": "ml",
+            "price_eur": 6.89,
+            "eur_per_unit": 6.89,
+            "comparison_unit": "l",
+            "match_type": "exact_ean",
+            "source_url": "https://www.compraonline.alcampo.es/products/carbonell-aceite-de-oliva-virgen-extra-botella-de-1-l/86116"
+          },
+          {
+            "retailer": "BM",
+            "name": "aceite de oliva virgen extra",
+            "brand": "Carbonell,Deoleo",
+            "ean": "8410010260042",
+            "format": "1 l",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 7.25,
+            "eur_per_unit": 7.25,
+            "comparison_unit": "l",
+            "match_type": "exact_ean",
+            "source_url": "https://www.online.bmsupermercados.es/es/p/aceite-de-oliva-virgen-extra-1-l/11665"
+          },
+          {
+            "retailer": "Carrefour",
+            "name": "aceite de oliva virgen extra",
+            "brand": "Carbonell,Deoleo",
+            "ean": "8410010260042",
+            "format": "botella",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 7.25,
+            "eur_per_unit": 7.25,
+            "comparison_unit": "l",
+            "match_type": "exact_ean",
+            "source_url": "https://www.carrefour.es/supermercado/aceite-de-oliva-virgen-extra-carbonell-1-l/R-584001513/p"
+          },
+          {
+            "retailer": "El Corte Inglés",
+            "name": "aceite de oliva virgen extra",
+            "brand": "Carbonell,Deoleo",
+            "ean": "8410010260042",
+            "format": "botella",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 7.25,
+            "eur_per_unit": 7.25,
+            "comparison_unit": "l",
+            "match_type": "exact_ean",
+            "source_url": "https://www.elcorteingles.es/supermercado/B001018045800051-carbonell-aceite-de-oliva-virgen-extra-botella-1-l/"
+          },
+          {
+            "retailer": "Eroski",
+            "name": "aceite de oliva virgen extra",
+            "brand": "Carbonell,Deoleo",
+            "ean": "8410010260042",
+            "format": "botella",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 7.25,
+            "eur_per_unit": 7.25,
+            "comparison_unit": "l",
+            "match_type": "exact_master",
+            "source_url": "https://supermercado.eroski.es/es/productdetail/6984447-aceite-de-oliva-virgen-extra-carbonell-botella-1-litro/"
+          },
+          {
+            "retailer": "Consum",
+            "name": "aceite de oliva virgen extra",
+            "brand": "Carbonell,Deoleo",
+            "ean": "8410010260042",
+            "format": "botella",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 7.69,
+            "eur_per_unit": 7.69,
+            "comparison_unit": "l",
+            "match_type": "exact_ean",
+            "source_url": "https://tienda.consum.es/es/p/aceite-de-oliva-virgen-extra/7264617"
+          },
+          {
+            "retailer": "Dia",
+            "name": "aceite de oliva virgen extra",
+            "brand": "Carbonell,Deoleo",
+            "ean": "8410010260042",
+            "format": "botella",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 7.69,
+            "eur_per_unit": 7.69,
+            "comparison_unit": "l",
+            "match_type": "exact_master",
+            "source_url": "https://www.dia.es/aceites-salsas-y-especias/aceites/p/70791"
+          }
+        ],
+        "unavailable_retailers": []
+      },
+      {
+        "query": "leche entera brik 1 l",
+        "quantity": 1.0,
+        "product": {
+          "name": "Leche entera ecológica Puleva brik 1 l.",
+          "brand": "Puleva",
+          "ean": "8411700603774",
+          "format": "brik",
+          "n_units": 1.0,
+          "volume_total": 1000.0,
+          "unit_size_value": 1000.0,
+          "unit_size_unit": "ml"
+        },
+        "offers": [
+          {
+            "retailer": "El Corte Inglés",
+            "name": "leche entera original con vitamina A+D  PULEVA",
+            "brand": "Puleva",
+            "ean": "8411700026139",
+            "format": "brik",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 1.09,
+            "eur_per_unit": 1.09,
+            "comparison_unit": "l",
+            "match_type": "substitute",
+            "source_url": "https://www.elcorteingles.es/supermercado/B001020616500052-puleva-leche-entera-original-con-vitamina-ad-brik-1-l/"
+          },
+          {
+            "retailer": "BM",
+            "name": "Leche entera ecológica Puleva brik 1 l.",
+            "brand": "Puleva",
+            "ean": "8411700603774",
+            "format": "1 l",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 1.55,
+            "eur_per_unit": 1.55,
+            "comparison_unit": "l",
+            "match_type": "exact_ean",
+            "source_url": "https://www.online.bmsupermercados.es/es/p/leche-entera-ecologica-1-l/73190"
+          },
+          {
+            "retailer": "Consum",
+            "name": "Leche entera ecológica Puleva brik 1 l.",
+            "brand": "Puleva",
+            "ean": "8411700603774",
+            "format": "brik",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 1.55,
+            "eur_per_unit": 1.55,
+            "comparison_unit": "l",
+            "match_type": "exact_ean",
+            "source_url": "https://tienda.consum.es/es/p/leche-entera-ecologica-brik/7241011"
+          },
+          {
+            "retailer": "Carrefour",
+            "name": "Leche entera ecológica Puleva brik 1 l.",
+            "brand": "Puleva",
+            "ean": "8411700603774",
+            "format": "brik",
+            "n_units": 1.0,
+            "volume_total": 1000.0,
+            "unit_size_value": 1000.0,
+            "unit_size_unit": "ml",
+            "price_eur": 1.59,
+            "eur_per_unit": 1.59,
+            "comparison_unit": "l",
+            "match_type": "exact_ean",
+            "source_url": "https://www.carrefour.es/supermercado/leche-entera-ecologica-puleva-brik-1-l/R-636602200/p"
+          },
+          {
+            "retailer": "Alcampo",
+            "name": "Leche entera ecológica Puleva brik 1 l.",
+            "brand": "Puleva",
+            "ean": "8411700603774",
+            "format": "1000ml",
+            "n_units": 1.0,
+            "volume_total": 1000,
+            "unit_size_value": 1000,
+            "unit_size_unit": "ml",
+            "price_eur": 1.64,
+            "eur_per_unit": 1.64,
+            "comparison_unit": "l",
+            "match_type": "exact_ean",
+            "source_url": "https://www.compraonline.alcampo.es/products/puleva-eco-leche-entera-1-l/53039"
+          }
+        ],
+        "unavailable_retailers": [
+          "Mercadona",
+          "Eroski",
+          "Dia",
+          "ahorramas"
+        ]
+      },
+      {
+        "query": "tomate triturado 400 g",
+        "quantity": 1.0,
+        "product": {
+          "name": "Tomate Triturado Natural Lata",
+          "brand": "ORLANDO",
+          "ean": "8410066001026",
+          "format": "400 g",
+          "n_units": 1.0,
+          "volume_total": 400.0,
+          "unit_size_value": 400.0,
+          "unit_size_unit": "g"
+        },
+        "offers": [
+          {
+            "retailer": "Alcampo",
+            "name": "Tomate Triturado Natural Lata",
+            "brand": "ORLANDO",
+            "ean": "8410066001026",
+            "format": "400g",
+            "n_units": 1.0,
+            "volume_total": 400,
+            "unit_size_value": 400,
+            "unit_size_unit": "g",
+            "price_eur": 1.54,
+            "eur_per_unit": 3.85,
+            "comparison_unit": "kg",
+            "match_type": "exact_ean",
+            "source_url": "https://www.compraonline.alcampo.es/products/orlando-tomate-triturado-lata-de-400-g/24045"
+          },
+          {
+            "retailer": "Consum",
+            "name": "Tomate Triturado Natural Lata",
+            "brand": "ORLANDO",
+            "ean": "8410066001026",
+            "format": "lata",
+            "n_units": 1.0,
+            "volume_total": 400.0,
+            "unit_size_value": 400.0,
+            "unit_size_unit": "g",
+            "price_eur": 1.59,
+            "eur_per_unit": 3.975,
+            "comparison_unit": "kg",
+            "match_type": "exact_ean",
+            "source_url": "https://tienda.consum.es/es/p/tomate-triturado-natural-lata/7183577"
+          },
+          {
+            "retailer": "Dia",
+            "name": "Tomate Triturado Natural Lata",
+            "brand": "ORLANDO",
+            "ean": "8410066001026",
+            "format": "lata",
+            "n_units": 1.0,
+            "volume_total": 400.0,
+            "unit_size_value": 400.0,
+            "unit_size_unit": "g",
+            "price_eur": 1.59,
+            "eur_per_unit": 3.98,
+            "comparison_unit": "kg",
+            "match_type": "exact_master",
+            "source_url": "https://www.dia.es/aceites-salsas-y-especias/salsas-de-tomate-y-pasta/p/187244"
+          },
+          {
+            "retailer": "BM",
+            "name": "Tomate Triturado Natural Lata",
+            "brand": "ORLANDO",
+            "ean": "8410066001026",
+            "format": "400 g",
+            "n_units": 1.0,
+            "volume_total": 400.0,
+            "unit_size_value": 400.0,
+            "unit_size_unit": "g",
+            "price_eur": 2.05,
+            "eur_per_unit": 5.125,
+            "comparison_unit": "kg",
+            "match_type": "exact_ean",
+            "source_url": "https://www.online.bmsupermercados.es/es/p/tomate-triturado-400-g/3840"
+          },
+          {
+            "retailer": "El Corte Inglés",
+            "name": "tomate frito pack de 3",
+            "brand": "El Corte Inglés",
+            "ean": "8433329126618",
+            "format": "envase",
+            "n_units": 1.0,
+            "volume_total": null,
+            "unit_size_value": null,
+            "unit_size_unit": null,
+            "price_eur": 3.0,
+            "eur_per_unit": null,
+            "comparison_unit": null,
+            "match_type": "substitute",
+            "source_url": "https://www.hipercor.es/supermercado/B001018043501818-el-corte-ingles-selection-tomate-frito-pack-de-3-envases-400-g/"
+          }
+        ],
+        "unavailable_retailers": [
+          "Mercadona",
+          "Carrefour",
+          "Eroski",
+          "ahorramas"
+        ]
+      },
+      {
+        "query": "macarrones",
+        "quantity": 1.0,
+        "product": {
+          "name": "Macarrones Paquete",
+          "brand": "CONSUM",
+          "ean": "8414807503664",
+          "format": "paquete",
+          "n_units": 1.0,
+          "volume_total": null,
+          "unit_size_value": null,
+          "unit_size_unit": null
+        },
+        "offers": [
+          {
+            "retailer": "Consum",
+            "name": "Macarrones Paquete",
+            "brand": "CONSUM",
+            "ean": "8414807503664",
+            "format": "paquete",
+            "n_units": 1.0,
+            "volume_total": null,
+            "unit_size_value": null,
+            "unit_size_unit": null,
+            "price_eur": 0.85,
+            "eur_per_unit": null,
+            "comparison_unit": null,
+            "match_type": "exact_ean",
+            "source_url": "https://tienda.consum.es/es/p/macarrones-paquete/7060531"
+          }
+        ],
+        "unavailable_retailers": [
+          "Mercadona",
+          "Carrefour",
+          "El Corte Inglés",
+          "Eroski",
+          "Dia",
+          "ahorramas",
+          "BM",
+          "Alcampo"
+        ]
+      },
+      {
+        "query": "garbanzos cocidos",
+        "quantity": 1.0,
+        "product": {
+          "name": "Garbanzos cocidos categoría extra Classic Carrefour 400 g.",
+          "brand": "CARREFOUR",
+          "ean": "8431876112771",
+          "format": null,
+          "n_units": 1.0,
+          "volume_total": null,
+          "unit_size_value": null,
+          "unit_size_unit": null
+        },
+        "offers": [
+          {
+            "retailer": "Carrefour",
+            "name": "Garbanzos cocidos categoría extra Classic Carrefour 400 g.",
+            "brand": "CARREFOUR",
+            "ean": "8431876112771",
+            "format": null,
+            "n_units": 1.0,
+            "volume_total": null,
+            "unit_size_value": null,
+            "unit_size_unit": null,
+            "price_eur": 0.8,
+            "eur_per_unit": null,
+            "comparison_unit": "kg",
+            "match_type": "exact_ean",
+            "source_url": "https://www.carrefour.es/supermercado/garbanzos-cocidos-categoria-extra-classic-carrefour-400-g/R-521005495/p"
+          }
+        ],
+        "unavailable_retailers": [
+          "Mercadona",
+          "El Corte Inglés",
+          "Eroski",
+          "Consum",
+          "Dia",
+          "ahorramas",
+          "BM",
+          "Alcampo"
+        ]
+      },
+      {
+        "query": "cafe molido",
+        "quantity": 1.0,
+        "product": {
+          "name": "Café molido descafeinado Hacendado",
+          "brand": "Hacendado",
+          "ean": "8480000135926",
+          "format": "paquete",
+          "n_units": 1.0,
+          "volume_total": 250.0,
+          "unit_size_value": 250.0,
+          "unit_size_unit": "g"
+        },
+        "offers": [
+          {
+            "retailer": "Mercadona",
+            "name": "Café molido descafeinado Hacendado",
+            "brand": "Hacendado",
+            "ean": "8480000135926",
+            "format": "paquete",
+            "n_units": 1.0,
+            "volume_total": 250.0,
+            "unit_size_value": 250.0,
+            "unit_size_unit": "g",
+            "price_eur": 2.5,
+            "eur_per_unit": 10.0,
+            "comparison_unit": "kg",
+            "match_type": "exact_ean",
+            "source_url": "https://tienda.mercadona.es/product/13592"
+          }
+        ],
+        "unavailable_retailers": [
+          "Carrefour",
+          "El Corte Inglés",
+          "Eroski",
+          "Consum",
+          "Dia",
+          "ahorramas",
+          "BM",
+          "Alcampo"
+        ]
+      },
+      {
+        "query": "lavavajillas",
+        "quantity": 1.0,
+        "product": {
+          "name": "Lavavajillas Bosque Verde en gel",
+          "brand": "Bosque Verde",
+          "ean": "8402001007941",
+          "format": "botella",
+          "n_units": 1.0,
+          "volume_total": 720.0,
+          "unit_size_value": 720.0,
+          "unit_size_unit": "ml"
+        },
+        "offers": [
+          {
+            "retailer": "Mercadona",
+            "name": "Lavavajillas Bosque Verde en gel",
+            "brand": "Bosque Verde",
+            "ean": "8402001007941",
+            "format": "botella",
+            "n_units": 1.0,
+            "volume_total": 720.0,
+            "unit_size_value": 720.0,
+            "unit_size_unit": "ml",
+            "price_eur": 3.65,
+            "eur_per_unit": 5.0694,
+            "comparison_unit": "l",
+            "match_type": "exact_ean",
+            "source_url": "https://tienda.mercadona.es/product/35575"
+          }
+        ],
+        "unavailable_retailers": [
+          "Carrefour",
+          "El Corte Inglés",
+          "Eroski",
+          "Consum",
+          "Dia",
+          "ahorramas",
+          "BM",
+          "Alcampo"
+        ]
+      }
+    ],
+    "best_total_eur": 15.58,
+    "best_retailers": [
+      "Mercadona",
+      "Carrefour",
+      "El Corte Inglés",
+      "Consum",
+      "Alcampo"
+    ],
+    "superfudis_url": "https://www.superfudis.com/?basket=3682a266-2a5b-42e0-ae47-e26c924704aa&utm_source=api&utm_medium=public_api&utm_campaign=basket_optimizer"
+  }
+}
