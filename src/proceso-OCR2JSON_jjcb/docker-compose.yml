@@ -1,0 +1,33 @@
+# Uso: docker compose up -d ollama && docker compose run --rm ollama-pull && docker compose run --rm app
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [ollama_models:/root/.ollama]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Descarga el modelo una vez (se guarda en el volumen ollama_models)
+  ollama-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama: {condition: service_healthy}
+    environment: [OLLAMA_HOST=ollama:11434]
+    entrypoint: ["ollama", "pull", "${LLM_MODEL:-qwen2.5:1.5b}"]
+    profiles: [setup]
+
+  app:
+    build: .
+    user: "${UID:-1000}:${GID:-1000}"  # los ficheros de data/ quedan a tu nombre
+    depends_on:
+      ollama: {condition: service_healthy}
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:1.5b}
+    volumes:
+      - ../../data:/data   # data/raw (entrada), bronze, silver
+
+volumes:
+  ollama_models:
