@@ -17,7 +17,11 @@ def _env_path(name: str, default: Path) -> Path:
 @dataclass(frozen=True)
 class Config:
     data_dir: Path = field(default_factory=lambda: _env_path("TICKETS_DATA_DIR", REPO_ROOT / "data"))
+    # "ollama" (local) u "openai" (cualquier API compatible con OpenAI: opencode, OpenAI, OpenRouter...)
+    llm_provider: str = os.environ.get("LLM_PROVIDER", "ollama").lower()
     ollama_url: str = os.environ.get("OLLAMA_URL", "http://localhost:11434")
+    llm_base_url: str = os.environ.get("LLM_BASE_URL", "https://opencode.ai/inference/openai/v1").rstrip("/")
+    llm_api_key: str = field(default=os.environ.get("LLM_API_KEY", ""), repr=False)
     llm_model: str = os.environ.get("LLM_MODEL", "qwen2.5:1.5b")
     llm_timeout: float = float(os.environ.get("LLM_TIMEOUT", "180"))
     use_llm: bool = os.environ.get("USE_LLM", "0") not in ("0", "false", "no")

@@ -1,4 +1,7 @@
-"""Fallback de estructuración con un LLM pequeño (Qwen2.5 1.5B) servido por Ollama.
+"""Fallback de estructuración con un LLM.
+
+Proveedores (LLM_PROVIDER): "ollama" (local, por defecto Qwen2.5 1.5B) u "openai" (cualquier API compatible
+con OpenAI /chat/completions, p. ej. opencode, OpenAI u OpenRouter; requiere LLM_BASE_URL y LLM_API_KEY).
 
 El LLM solo interpreta el texto de las filas OCR; no asigna la nota. Su salida se valida con
 Pydantic y se refiere a filas por número, así se conserva la trazabilidad (`origen`).
@@ -54,8 +57,24 @@ def _esquema() -> dict:
     return _Resp.model_json_schema()
 
 
+def _cabeceras(cfg: Config) -> dict:
+    return {"Authorization": f"Bearer {cfg.llm_api_key}"} if cfg.llm_api_key else {}
+
+
 def disponible(cfg: Config) -> tuple[bool, str]:
-    """Comprueba que Ollama responde y que el modelo está descargado."""
+    """Comprueba que el proveedor responde y que el modelo existe."""
+    if cfg.llm_provider == "openai":
+        if not cfg.llm_api_key:
+            return False, "Falta LLM_API_KEY"
+        try:
+            r = httpx.get(f"{cfg.llm_base_url}/models", headers=_cabeceras(cfg), timeout=10)
+            r.raise_for_status()
+        except httpx.HTTPError as e:
+            return False, f"API no responde en {cfg.llm_base_url} ({type(e).__name__})"
+        ids = {m.get("id") for m in r.json().get("data", [])}
+        if ids and cfg.llm_model not in ids:
+            return False, f"Modelo {cfg.llm_model} no ofrecido por {cfg.llm_base_url}"
+        return True, "ok"
     try:
         r = httpx.get(f"{cfg.ollama_url}/api/tags", timeout=5)
         r.raise_for_status()
@@ -67,28 +86,59 @@ def disponible(cfg: Config) -> tuple[bool, str]:
     return True, "ok"
 
 
-def extraer(filas: list[Fila], cfg: Config) -> Extraccion | None:
-    """Devuelve una Extraccion hecha por el LLM, o None si no está disponible o la salida no es válida."""
-    if not filas:
-        return None
-    texto = "\n".join(f"[{f.idx}] {f.texto}" for f in filas)
+def _json_de(texto: str) -> dict:
+    """Extrae el objeto JSON aunque el modelo lo envuelva en ```json ... ``` o añada texto."""
+    texto = texto.strip()
+    ini, fin = texto.find("{"), texto.rfind("}")
+    return json.loads(texto[ini : fin + 1] if ini != -1 and fin > ini else texto)
+
+
+def _llamar(mensajes: list[dict], cfg: Config) -> dict:
+    """Devuelve el JSON crudo de la respuesta del proveedor configurado."""
+    if cfg.llm_provider == "openai":
+        cuerpo = {
+            "model": cfg.llm_model,
+            "temperature": 0,
+            "messages": mensajes,
+            "response_format": {"type": "json_schema", "json_schema": {"name": "ticket", "schema": _esquema()}},
+        }
+        r = httpx.post(f"{cfg.llm_base_url}/chat/completions", json=cuerpo, headers=_cabeceras(cfg),
+                       timeout=cfg.llm_timeout)
+        if r.status_code == 400:  # el modelo no admite json_schema: pedir JSON libre (el esquema va en el prompt)
+            cuerpo["response_format"] = {"type": "json_object"}
+            r = httpx.post(f"{cfg.llm_base_url}/chat/completions", json=cuerpo, headers=_cabeceras(cfg),
+                           timeout=cfg.llm_timeout)
+        r.raise_for_status()
+        return _json_de(r.json()["choices"][0]["message"]["content"] or "")
     cuerpo = {
         "model": cfg.llm_model,
         "stream": False,
         "format": _esquema(),
         "options": {"temperature": 0, "num_ctx": 4096},
-        "messages": [
-            {"role": "system", "content": SISTEMA},
-            {"role": "user", "content": f"Filas del ticket:\n{texto}"},
-        ],
+        "messages": mensajes,
     }
     if cfg.llm_model.startswith("qwen3"):
         cuerpo["think"] = False  # sin modo razonamiento: más rápido y JSON estricto
+    r = httpx.post(f"{cfg.ollama_url}/api/chat", json=cuerpo, timeout=cfg.llm_timeout)
+    r.raise_for_status()
+    return json.loads(r.json()["message"]["content"])
+
+
+def extraer(filas: list[Fila], cfg: Config) -> Extraccion | None:
+    """Devuelve una Extraccion hecha por el LLM, o None si no está disponible o la salida no es válida."""
+    if not filas:
+        return None
+    texto = "\n".join(f"[{f.idx}] {f.texto}" for f in filas)
+    sistema = SISTEMA
+    if cfg.llm_provider == "openai":  # no todos los modelos aplican response_format: el esquema va también aquí
+        sistema += " Esquema JSON de la respuesta: " + json.dumps(_esquema(), ensure_ascii=False)
+    mensajes = [
+        {"role": "system", "content": sistema},
+        {"role": "user", "content": f"Filas del ticket:\n{texto}"},
+    ]
     try:
-        r = httpx.post(f"{cfg.ollama_url}/api/chat", json=cuerpo, timeout=cfg.llm_timeout)
-        r.raise_for_status()
-        resp = _Resp.model_validate(json.loads(r.json()["message"]["content"]))
-    except (httpx.HTTPError, ValidationError, KeyError, ValueError):
+        resp = _Resp.model_validate(_llamar(mensajes, cfg))
+    except (httpx.HTTPError, ValidationError, KeyError, IndexError, TypeError, ValueError):
         return None
 
     por_idx = {f.idx: f for f in filas}

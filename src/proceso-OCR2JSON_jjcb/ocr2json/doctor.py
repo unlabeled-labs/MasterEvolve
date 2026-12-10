@@ -47,7 +47,7 @@ def comprobar(cfg: Config, con_llm: bool = True, entrada: Path | None = None) ->
 
     if con_llm:
         ok, detalle = llm.disponible(cfg)
-        checks.append(Check(f"LLM {cfg.llm_model} (Ollama)", ok, detalle, critico=False))
+        checks.append(Check(f"LLM {cfg.llm_model} ({cfg.llm_provider})", ok, detalle, critico=False))
 
     for nombre, ruta in (("Carpeta de entrada", entrada or cfg.raw),):
         checks.append(Check(nombre, ruta.exists(), str(ruta) + ("" if ruta.exists() else " (créala y añade imágenes)")))

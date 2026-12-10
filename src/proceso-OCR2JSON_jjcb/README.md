@@ -58,6 +58,15 @@ python -m ocr2json ajuste                                   # campos corregidos 
 `TICKETS_DATA_DIR` (por defecto `<repo>/data`), `OCR_MODELOS` (`v6,v5latin`; también `v5en`), `OCR_LANG` (`es`), `USE_LLM` (`0`),
 `OLLAMA_URL` (`http://localhost:11434`), `LLM_MODEL` (`qwen2.5:1.5b`). Pesos de la nota y umbrales en `ocr2json/config.py`.
 
+**LLM externo (API compatible con OpenAI).** `LLM_PROVIDER=openai` usa `LLM_BASE_URL` (por defecto opencode,
+`https://opencode.ai/inference/openai/v1`) y `LLM_API_KEY`; `LLM_MODEL` es el id del modelo del proveedor. Se pide salida con
+`json_schema` y, si el modelo no lo admite, `json_object`. Nota: los modelos gratuitos de opencode no se pueden usar por API
+(responden `FreeUsageLimitError`); hace falta un modelo de pago o suscripción.
+
+```bash
+LLM_PROVIDER=openai LLM_MODEL=gpt-5-nano LLM_API_KEY=... python -m ocr2json run --con-llm
+```
+
 ## Pruebas
 
 ```bash
